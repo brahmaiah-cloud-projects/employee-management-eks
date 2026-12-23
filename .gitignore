@@ -1,0 +1,26 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+secrets.yaml
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local development files
+.vscode/
+.idea/
+*.log
+
+# Terraform local state and variables
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
