@@ -26,7 +26,7 @@ async function loadEmployees() {
 
             const row = document.createElement("tr");
 
-            // Display employee data as text, not executable HTML
+            // Display employee data safely as text
             for (const value of [
                 employee.id,
                 employee.name,
@@ -39,6 +39,8 @@ async function loadEmployees() {
             }
 
             const actionsCell = document.createElement("td");
+
+            // EDIT BUTTON
             const editButton = document.createElement("button");
 
             editButton.type = "button";
@@ -49,8 +51,21 @@ async function loadEmployees() {
             });
 
             actionsCell.appendChild(editButton);
-            row.appendChild(actionsCell);
 
+
+            // DELETE BUTTON
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", () => {
+                deleteEmployee(employee.id);
+            });
+
+            actionsCell.appendChild(deleteButton);
+
+            row.appendChild(actionsCell);
             table.appendChild(row);
         });
 
@@ -155,6 +170,64 @@ async function saveEmployee(event) {
     } catch (error) {
 
         console.error("Error saving employee:", error);
+        alert(error.message);
+    }
+}
+
+
+// =====================================
+// DELETE - Remove Employee
+// =====================================
+
+async function deleteEmployee(id) {
+
+    // Ask the user before deleting
+    const confirmed = confirm(
+        `Are you sure you want to delete employee ID ${id}?`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        // Send DELETE request to Flask
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+
+            const errorData = await response.json().catch(() => ({}));
+
+            throw new Error(
+                errorData.error || `Delete failed: ${response.status}`
+            );
+        }
+
+        // If the deleted employee was being edited,
+        // reset the form to Add mode
+        if (editingEmployeeId === id) {
+
+            document.getElementById("employeeForm").reset();
+
+            editingEmployeeId = null;
+
+            document.querySelector(
+                "#employeeForm button[type='submit']"
+            ).textContent = "Add Employee";
+        }
+
+        alert("Employee deleted successfully!");
+
+        // Refresh the employee table
+        await loadEmployees();
+
+    } catch (error) {
+
+        console.error("Error deleting employee:", error);
+
         alert(error.message);
     }
 }
