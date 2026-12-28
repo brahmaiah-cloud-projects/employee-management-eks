@@ -1,0 +1,58 @@
+name: Frontend CD
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-cd.yml"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and Deploy Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::405830499205:role/GitHubActions-EKS-Deploy-Role
+          aws-region: ap-south-1
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push Docker image
+        run: |
+          IMAGE=405830499205.dkr.ecr.ap-south-1.amazonaws.com/employee-frontend:${{ github.sha }}
+
+          docker build -t "$IMAGE" ./frontend
+          docker push "$IMAGE"
+
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      - name: Configure EKS access
+        run: |
+          aws eks update-kubeconfig \
+            --name EKS-Three-Tier \
+            --region ap-south-1
+
+      - name: Deploy frontend to EKS
+        run: |
+          kubectl set image deployment/frontend \
+            frontend="$IMAGE" \
+            -n three-tier
+
+      - name: Verify rollout
+        run: |
+          kubectl rollout status deployment/frontend \
+            -n three-tier \
+            --timeout=300s
