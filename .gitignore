@@ -24,3 +24,16 @@ __pycache__/
 *.tfstate.*
 *.tfvars
 *.tfvars.json
+
+
+# Terraform state and sensitive variables
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/*.tfvars.json
+
+# Kubernetes Secrets
+**/secrets/
+**/*secret*.yaml
+**/*secret*.yml

@@ -1,0 +1,23 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: backend-portforward-role
+  namespace: three-tier
+rules:
+  - apiGroups: [""]
+    resources: ["pods/portforward"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: backend-portforward-binding
+  namespace: three-tier
+subjects:
+  - kind: Group
+    name: eks-node-viewers
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: backend-portforward-role
+  apiGroup: rbac.authorization.k8s.io

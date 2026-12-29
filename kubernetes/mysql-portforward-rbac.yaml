@@ -1,0 +1,27 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: mysql-portforward-role
+  namespace: three-tier
+rules:
+  - apiGroups: [""]
+    resources:
+      - pods/portforward
+    resourceNames:
+      - mysql-0
+    verbs:
+      - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: mysql-portforward-binding
+  namespace: three-tier
+subjects:
+  - kind: Group
+    name: eks-node-viewers
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: mysql-portforward-role
+  apiGroup: rbac.authorization.k8s.io
