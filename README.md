@@ -27,6 +27,8 @@ NGINX serves static frontend files.
 JavaScript communicates with Flask REST APIs.
 Frontend containers run as Kubernetes Pods.
 A Kubernetes Service provides internal connectivity.
+
+
 2. Application Tier
 
 Technologies: Python, Flask and Gunicorn
@@ -35,6 +37,8 @@ Flask implements RESTful CRUD endpoints.
 Gunicorn serves the Flask application.
 Backend containers run on Amazon EKS.
 Kubernetes Services provide connectivity between components.
+
+
 3. Database Tier
 
 Technology: MySQL
@@ -56,9 +60,15 @@ Browser → AWS ALB → Backend Service → Flask/Gunicorn → MySQL
 The AWS Application Load Balancer uses path-based routing:
 
 Path	Destination
+
+
 /	Frontend Service
 /api/*	Backend Service
+
+
 🛠️ Technology Stack
+
+
 Category	Technologies
 Cloud Provider	AWS
 Infrastructure as Code	Terraform
@@ -77,7 +87,9 @@ Source Repository	GitHub
 CI/CD	GitHub Actions
 Authentication	GitHub OIDC and AWS IAM
 Kubernetes Authorization	RBAC
-📂 Repository Structure
+
+
+Repository Structure
 employee-management-eks/
 │
 ├── frontend/
@@ -280,6 +292,7 @@ Kubernetes Secrets should be protected using appropriate access controls and enc
 
 🔌 REST API Endpoints
 HTTP Method	Endpoint	Description
+
 GET	/api/employees	Retrieve employees
 POST	/api/employees	Create employee
 PUT	/api/employees/<id>	Update employee
@@ -303,6 +316,8 @@ kubectl get deployments -n three-tier
 kubectl get services -n three-tier
 kubectl get ingress -n three-tier
 kubectl rollout status deployment/frontend -n three-tier
+
+
 🐛 Troubleshooting Experience
 
 Several real-world issues were investigated and resolved.
