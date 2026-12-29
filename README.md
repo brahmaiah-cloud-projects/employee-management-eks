@@ -1,7 +1,5 @@
 Employee Management System | AWS EKS Three-Tier Application
 
-https://img.shields.io/badge/AWS-EKS-orange https://img.shields.io/badge/IaC-Terraform-purple https://img.shields.io/badge/Orchestration-Kubernetes-blue https://img.shields.io/badge/Containers-Docker-blue https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-green
-
 📌 Project Overview
 
 This project demonstrates the design, deployment and automation of a containerized three-tier Employee Management application on Amazon Elastic Kubernetes Service (EKS).
